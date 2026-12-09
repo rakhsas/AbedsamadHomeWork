@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Antoine Lavoisier – Peer-Review Quiz</title>
+<meta name="claude:search" content="An interactive multiple-choice quiz about the chemist Antoine Lavoisier, with six questions and an explanation for every answer. It covers his weighing experiments, the composition of water, his dispute with Priestley, the French Revolution and his lasting influence on chemistry. Similar to a history of science revision quiz or flashcard test.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600;800&family=Public+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#e9eff1;--card:#fbfdfd;--ink:#13232b;--mute:#4c6270;--line:#c3d1d8;--accent:#0e5a6b;--accent-ink:#fff;--ok:#1d6b3c;--okbg:#dff1e5;--ko:#9b2c2c;--kobg:#f8e1e1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e171b;--card:#16242a;--ink:#e6eef1;--mute:#9db3bf;--line:#2c4049;--accent:#6cc3d6;--accent-ink:#0e171b;--ok:#7fd49d;--okbg:#1a3626;--ko:#f09a9a;--kobg:#3b1f1f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e171b;--card:#16242a;--ink:#e6eef1;--mute:#9db3bf;--line:#2c4049;--accent:#6cc3d6;--accent-ink:#0e171b;--ok:#7fd49d;--okbg:#1a3626;--ko:#f09a9a;--kobg:#3b1f1f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Public Sans",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:28px 18px 48px}
+h1{font:800 clamp(30px,7vw,44px)/1.1 Spectral,Georgia,serif;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 22px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:18px}
+.type{font-size:14px;color:var(--accent);font-weight:600;margin:0 0 6px}
+h2{font:600 clamp(21px,5vw,26px)/1.3 Spectral,Georgia,serif;margin:0 0 18px}
+.opts{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.opt{width:100%;text-align:left;display:flex;gap:12px;align-items:flex-start;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:13px 14px;font:inherit;cursor:pointer}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--mute);display:grid;place-items:center;font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ko{background:var(--kobg);border-color:var(--ko)}
+.opt.ok b{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.opt.ko b{background:var(--ko);border-color:var(--ko);color:var(--card)}
+.why{margin:6px 0 0 38px;font-size:15px;color:var(--mute)}
+.why.ok{color:var(--ok)}.why.ko{color:var(--ko)}
+.fb{margin:16px 0 0;font-weight:600}
+.btn{margin-top:18px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:12px 22px;font:600 16px "Public Sans",sans-serif;cursor:pointer}
+.big{font:800 64px/1 Spectral,Georgia,serif;margin:10px 0}
+.rev{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.rev li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.rev span{flex:none;font-weight:600}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Antoine Lavoisier</h1>
+<p class="sub">Peer-review quiz · six questions on the founder of modern chemistry</p>
+<div id="app"></div>
+</main>
+<script>
+var Q=[
+{t:"Historical event or turning point",q:"What did Antoine Lavoisier discover when he weighed metals before and after burning them in sealed vessels between 1772 and 1774?",o:["The metals gained weight because they absorbed a portion of the air.","The metals lost weight because phlogiston escaped into the sealed vessel.","The metals remained the exact same weight because air cannot enter a sealed vessel."],c:0,
+w:["Lavoisier weighed metals before and after burning them in sealed vessels and found they gained weight by absorbing part of the air, which challenged the phlogiston theory.","That claim reflects the phlogiston idea of a released hidden substance rather than what Lavoisier’s weighing experiments showed.","Lavoisier’s measurements showed a weight gain from absorbing air rather than no change in weight."]},
+{t:"Historical event or turning point",q:"In 1783, what did Lavoisier and Pierre-Simon Laplace show about water?",o:["They showed that water is formed from hydrogen and oxygen.","They showed that water is a simple, indivisible element.","They showed that water is a hidden substance released during combustion."],c:0,
+w:["In 1783, Lavoisier collaborated with Pierre-Simon Laplace to show that water is formed from hydrogen and oxygen.","That was the ancient Aristotelian view of water, which their 1783 work directly contradicted.","Water was not described as a hidden substance released during burning; phlogiston was the supposed hidden substance linked to combustion."]},
+{t:"Main argument or critical analysis",q:"According to the portfolio’s account of Lavoisier and Joseph Priestley between 1774 and 1779, what main argument does this episode support about scientific progress?",o:["Interpreting a discovery accurately can be just as decisive for scientific progress as making the discovery itself.","Isolating a new substance matters only if the researcher refuses to repeat earlier experiments.","Ancient theories about air remain valid once a new gas is isolated."],c:0,
+w:["After Priestley isolated a new gas, Lavoisier repeated the experiments, recognized its essential role in combustion and respiration, and named it oxygen, showing that accurate interpretation can be as decisive as the initial discovery.","Lavoisier repeated Priestley’s experiments rather than ignoring or rejecting experimental verification.","Quantitative experimentation overturned ancient assumptions about air rather than confirming them."]},
+{t:"Main argument or critical analysis",q:"How did political conflict during the French Revolution affect Lavoisier’s career and life?",o:["Because he worked as a tax collector for the unpopular Ferme générale, he was arrested and guillotined on 8 May 1794.","He was exiled abroad after publishing Traité élémentaire de chimie in 1789.","Revolutionary leaders ordered him to defend the phlogiston theory before his execution."],c:0,
+w:["Lavoisier’s work as a tax collector for the unpopular Ferme générale connected him to political turmoil during the French Revolution, leading to his arrest and execution by guillotine on 8 May 1794.","He was arrested and guillotined in 1794, not exiled after 1789.","Revolutionary authorities did not force him to defend the phlogiston theory."]},
+{t:"The modern impact",q:"How have Lavoisier’s experimental methods and chemical language shaped chemistry up to the present day?",o:["They have remained the bedrock of chemistry and permanently shaped its foundations.","They have been replaced by classical philosophy and the phlogiston theory.","They have been used only for studying water rather than broader chemical work."],c:0,
+w:["Lavoisier’s experimental methods and chemical language remain the bedrock of chemistry today and permanently shaped its foundations.","Experimental evidence replaced classical philosophy and phlogiston, rather than the reverse.","His contributions, including the conservation of mass, systematic nomenclature and quantitative methods, applied broadly across modern chemistry, not solely to water."]},
+{t:"The modern impact",q:"Since the publication of Traité élémentaire de chimie in 1789, what shifts in scientific practice has that landmark work helped establish?",o:["It has helped anchor chemistry as a modern science built on systematic naming, element lists, and the conservation of mass.","It has led chemists to treat water and air as unchangeable classical elements.","It has prevented scientists from using quantitative measurements in chemical research."],c:0,
+w:["In Traité élémentaire de chimie (1789), Lavoisier listed known chemical elements, formulated the law of conservation of mass, and introduced a systematic chemical nomenclature, marking chemistry as a modern science.","Lavoisier’s work overturned classical assumptions rather than preserving them as unchangeable truths.","Precise quantitative measurement was central to Lavoisier’s breakthrough rather than something he discouraged."]}
+];
+var L=["A","B","C"],app=document.getElementById("app"),i=0,score=0,picked=[];
+// Shuffle option order per question so the right answer is not always A
+Q.forEach(function(x){var idx=[0,1,2];for(var k=2;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=idx[k];idx[k]=idx[j];idx[j]=t}x.ord=idx});
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function show(){
+ if(i>=Q.length){return done()}
+ var x=Q[i],h='<div class="bar"><i style="width:'+(i/Q.length*100)+'%"></i></div><div class="meta"><span>Question '+(i+1)+' of '+Q.length+'</span><span>Score '+score+'</span></div>';
+ h+='<p class="type">'+esc(x.t)+'</p><h2>'+esc(x.q)+'</h2><ul class="opts">';
+ x.ord.forEach(function(oi,p){h+='<li><button class="opt" data-p="'+p+'"><b>'+L[p]+'</b><span>'+esc(x.o[oi])+'</span></button><div class="why" id="w'+p+'" hidden></div></li>'});
+ h+='</ul><p class="fb" id="fb" aria-live="polite"></p><div id="nx"></div>';
+ app.innerHTML=h;
+ app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){answer(+b.dataset.p)}});
+}
+function answer(p){
+ var x=Q[i],ok=x.ord[p]===x.c;if(ok)score++;picked.push(ok);
+ app.querySelectorAll(".opt").forEach(function(b,q){
+  b.disabled=true;var oi=x.ord[q],right=oi===x.c,w=document.getElementById("w"+q);
+  if(right)b.classList.add("ok");else if(q===p)b.classList.add("ko");
+  w.hidden=false;w.className="why "+(right?"ok":"ko");
+  w.textContent=(right?"Why this is right: ":"Why this is wrong: ")+x.w[oi];
+ });
+ document.getElementById("fb").textContent=ok?"Correct.":"Not quite. The right answer is highlighted in green.";
+ document.getElementById("nx").innerHTML='<button class="btn" id="go">'+(i===Q.length-1?"See my score":"Next question")+'</button>';
+ var g=document.getElementById("go");g.onclick=function(){i++;show();window.scrollTo(0,0)};g.focus();
+}
+function done(){
+ var msg=score===Q.length?"Perfect score.":score>=4?"Solid knowledge of Lavoisier.":"Worth another read of the portfolio, then try again.";
+ var h='<div class="bar"><i style="width:100%"></i></div><p class="type">Your result</p><div class="big">'+score+' / '+Q.length+'</div><p>'+msg+'</p><ul class="rev">';
+ Q.forEach(function(x,k){h+='<li><span>'+(picked[k]?"✓":"✗")+'</span><span>'+esc(x.q)+'</span></li>'});
+ h+='</ul><button class="btn" id="re">Retake the quiz</button>';
+ app.innerHTML=h;
+ document.getElementById("re").onclick=function(){i=0;score=0;picked=[];Q.forEach(function(x){x.ord.sort(function(){return Math.random()-.5})});show()};
+}
+show();
+</script>
+</body>
+</html>
